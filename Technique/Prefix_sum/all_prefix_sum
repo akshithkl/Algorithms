@@ -1,0 +1,43 @@
+1️⃣ Basic Prefix Sum (Precomputation)
+
+Concept: Precompute running sums for fast sum queries in an array.
+
+LeetCode Problems:
+
+Problem	ID	Concept
+Running Sum of 1d Array	1480	Compute prefix sum array (basic)
+Range Sum Query - Immutable	303	Use prefix sum to answer sum queries efficiently
+Find Pivot Index	724	Use left/right prefix sums to find pivot
+2️⃣ Prefix Sum + HashMap
+
+Concept: Count subarrays or pairs with a target sum using prefix sums + frequency map.
+
+LeetCode Problems:
+
+Problem	ID	Concept
+Subarray Sum Equals K	560	Count subarrays with sum = k
+Contiguous Array	525	Count subarrays with equal 0s and 1s
+Binary Subarrays With Sum	930	Count binary subarrays with exact sum
+Maximum Size Subarray Sum Equals k	325	Find max length subarray with sum = k
+3️⃣ Prefix Sum with Modulo
+
+Concept: Use prefix sums modulo k to count divisible subarrays or pairs.
+
+LeetCode Problems:
+
+Problem	ID	Concept
+Subarray Sums Divisible by K	974	Count subarrays whose sum divisible by k
+Continuous Subarray Sum	523	Check if subarray sum divisible by k
+Pairs of Songs Divisible by 60	1010	Count pairs whose sum divisible by 60
+Make Sum Divisible by P	1590	Advanced modulo prefix sum
+5️⃣ Difference Array (Reverse Prefix)
+
+Concept: Use difference array for fast range updates, then rebuild array with prefix sum.
+
+LeetCode Problems:
+
+Problem	ID	Concept
+Range Addition	370	Base difference array problem
+Corporate Flight Bookings	1109	Range addition / difference array
+Car Pooling	1094	Interval addition problem
+Check Covered Ranges	1893	Validate ranges using difference array

@@ -1,0 +1,267 @@
+
+
+🚀 Complete DSA Decision Summary
+Array/String → Sliding / Prefix / Two Pointer
+Linked List → Fast-Slow / Reverse Pointer
+Tree → DFS / BFS
+Graph → DFS / BFS / Dijkstra
+Stack problems → Monotonic Stack
+Top K → Heap
+Optimization → DP
+Generate all possibilities → Backtracking
+Sorted search → Binary Search
+
+
+-----------------------------------------------------------------------------
+
+Array And String
+
+| Type     | Sorted?                | Only +ve? | Technique      |
+| -------- | ---------------------- | --------- | -------------- |
+| Pair     | Yes                    | —         | Two Pointer    |
+| Pair     | No                     | —         | Hash Map       |
+| Subarray | Yes (positive only)    | Yes       | Sliding Window |
+| Subarray | No (negatives allowed) | No        | Prefix Sum     |
+
+---------------------------------------------------------------------------
+
+
+🧱 1️⃣ Linked List
+🔹 A) Reverse / Detect / Middle
+Type	Technique
+Reverse	Iterative Pointer
+Detect Cycle	Fast & Slow Pointer
+Find Middle	Fast & Slow Pointer
+✅ Reverse Linked List
+def reverseList(head):
+    prev = None
+    curr = head
+
+    while curr:
+        nxt = curr.next
+        curr.next = prev
+        prev = curr
+        curr = nxt
+
+    return prev
+
+✅ Detect Cycle (Floyd’s Algorithm)
+def hasCycle(head):
+    slow = fast = head
+
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+
+        if slow == fast:
+            return True
+
+    return False
+
+--------------------------------------------------------------------
+🌳 2️⃣ Tree / Binary Tree
+
+🔹 A) Traversal
+Goal	Technique
+Visit all nodes	DFS / BFS
+
+✅ DFS (Recursive)
+def inorder(root):
+    if not root:
+        return
+    inorder(root.left)
+    print(root.val)
+    inorder(root.right)
+
+✅ BFS (Level Order)
+from collections import deque
+
+def levelOrder(root):
+    if not root:
+        return []
+
+    q = deque([root])
+    result = []
+
+    while q:
+        node = q.popleft()
+        result.append(node.val)
+
+        if node.left:
+            q.append(node.left)
+        if node.right:
+            q.append(node.right)
+
+    return result
+
+🔹 B) BST → Binary Search
+Condition	Technique
+Sorted property	Binary Search
+✅ Search in BST
+def searchBST(root, val):
+    if not root or root.val == val:
+        return root
+
+    if val < root.val:
+        return searchBST(root.left, val)
+    else:
+        return searchBST(root.right, val)
+
+---------------------------------------------------------------------------------
+
+🌐 3️⃣ Graph
+🔹 A) Visit All Nodes
+Case	Technique
+Traverse	DFS / BFS
+Shortest path (unweighted)	BFS
+Shortest path (weighted)	Dijkstra
+✅ Graph DFS
+def dfs(graph, node, visited):
+    visited.add(node)
+
+    for neighbor in graph[node]:
+        if neighbor not in visited:
+            dfs(graph, neighbor, visited)
+
+✅ Graph BFS
+from collections import deque
+
+def bfs(graph, start):
+    visited = set()
+    q = deque([start])
+
+    while q:
+        node = q.popleft()
+
+        if node not in visited:
+            visited.add(node)
+            q.extend(graph[node])
+
+    return visited
+
+-------------------------------------------------------------------------------------
+
+📦 4️⃣ Stack / Queue
+🔹 A) Monotonic Stack
+
+Used in:
+
+Next Greater Element
+
+Largest Rectangle
+
+Daily Temperatures
+
+def nextGreater(nums):
+    stack = []
+    result = [-1] * len(nums)
+
+    for i in range(len(nums)):
+        while stack and nums[i] > nums[stack[-1]]:
+            index = stack.pop()
+            result[index] = nums[i]
+        stack.append(i)
+
+    return result
+
+--------------------------------------------------------------------------------------------
+
+💰 5️⃣ Heap / Priority Queue
+
+Used in:
+
+Top K Elements
+
+Kth Largest
+
+Merge K lists
+
+import heapq
+
+def kthLargest(nums, k):
+    heap = []
+
+    for num in nums:
+        heapq.heappush(heap, num)
+        if len(heap) > k:
+            heapq.heappop(heap)
+
+    return heap[0]
+
+---------------------------------------------------------------------------------------------------
+
+🧠 6️⃣ Dynamic Programming
+
+Used when:
+
+Overlapping subproblems
+
+Optimal substructure
+
+✅ Fibonacci (Classic DP)
+def fib(n):
+    if n <= 1:
+        return n
+
+    dp = [0] * (n + 1)
+    dp[1] = 1
+
+    for i in range(2, n + 1):
+        dp[i] = dp[i-1] + dp[i-2]
+
+    return dp[n]
+
+--------------------------------------------------------------------------------------------------
+
+🔁 7️⃣ Backtracking
+
+Used in:
+
+Permutations
+
+Subsets
+
+N-Queens
+
+def subsets(nums):
+    result = []
+
+    def backtrack(start, path):
+        result.append(path[:])
+
+        for i in range(start, len(nums)):
+            path.append(nums[i])
+            backtrack(i + 1, path)
+            path.pop()
+
+    backtrack(0, [])
+    return result
+
+
+-------------------------------------------------------------------------------------------------------
+🧩 8️⃣ Binary Search
+
+Used when:
+
+Sorted data
+
+Search space answer
+
+def binary_search(nums, target):
+    left = 0
+    right = len(nums) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+
+        if nums[mid] == target:
+            return mid
+        elif nums[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+
+    return -1
+
+
+-----------------------------------------------------------------------------------------------------

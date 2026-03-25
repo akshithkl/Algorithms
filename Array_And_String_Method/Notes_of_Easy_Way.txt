@@ -1,0 +1,150 @@
+| Type     | Sorted?                | Only +ve? | Technique      |
+| -------- | ---------------------- | --------- | -------------- |
+| Pair     | Yes                    | —         | Two Pointer    |
+| Pair     | No                     | —         | Hash Map       |
+| Subarray | Yes (positive only)    | Yes       | Sliding Window |
+| Subarray | No (negatives allowed) | No        | Prefix Sum     |
+
+
+------------------------------------------------------------------------
+
+Array
+
+{
+
+
+Subarray
+→ Positive only
+→ Sliding Window
+→ Variable size window
+
+
+
+Is it pair?
+    Yes
+        Is it sorted?
+            Yes → Two Pointer
+            No → HashMap
+            
+
+Subarray problem?
+    Only positive?
+        Yes → Sliding Window
+        No  → Prefix Sum + HashMap
+
+
+If seen is:
+✅ Set / HashMap
+
+Lookup → O(1)
+
+❌ List
+
+Lookup → O(n) (it scans entire list)
+
+}
+
+----------------------------------------------------------------------------------------------------
+
+
+String
+
+
+{
+
+seen = set()
+
+for ch in s:
+    complement = something
+    if complement in seen:
+        return True
+    seen.add(ch)
+
+
+| Aspect               | Value         |
+| -------------------- | ------------- |
+| **Problem Type**     | Pair (String) |
+| **Sorted?**          | No            |
+| **Algorithm**        | Hashing       |
+| **Technique**        | HashMap / Set |
+| **Time Complexity**  | O(n)          |
+| **Space Complexity** | O(n)          |
+
+--------------------------------------------------------
+
+🧠 Sliding Window Template for Strings
+
+left = 0
+window = {}
+
+for right in range(len(s)):
+    # Expand
+    window[s[right]] = window.get(s[right], 0) + 1
+
+    while condition_breaks:
+        # Shrink
+        window[s[left]] -= 1
+        if window[s[left]] == 0:
+            del window[s[left]]
+        left += 1
+    update_answer()
+
+| Aspect               | Value                 |
+| -------------------- | --------------------- |
+| **Problem Type**     | Substring             |
+| **Algorithm**        | Sliding Window        |
+| **Technique**        | Two Pointer + HashMap |
+| **Time Complexity**  | O(n)                  |
+| **Space Complexity** | O(n)                  |
+
+
+Substring problem?
+    Fixed size? → Fixed Sliding Window
+    Variable size? → Expand + Shrink Window
+
+
+------------------------------------------------------------
+
+🧠 Prefix Sum String Template
+prefix = 0
+hashmap = {0: -1 or 1}
+
+for i in range(len(s)):
+    prefix += value_of_character
+
+    if prefix - target in hashmap:
+        # found substring
+
+    if prefix not in hashmap:
+        hashmap[prefix] = i
+| Aspect               | Value                     |
+| -------------------- | ------------------------- |
+| **Problem Type**     | Substring                 |
+| **Algorithm**        | Prefix Sum                |
+| **Technique**        | Running Balance + HashMap |
+| **Time Complexity**  | O(n)                      |
+| **Space Complexity** | O(n)                      |
+
+
+Substring problem?
+    Monotonic condition?
+        Yes → Sliding Window
+        No  → Prefix Sum
+
+
+
+}
+
+
+
+
+
+# | Aspect               | Value                        |
+# | -------------------- | ---------------------------- |
+# | **Problem Type**     |                     |
+# | **Array Type**       |        |
+# | **Algorithm**        |               |
+# | **Approach**         |          |
+# | **Technique**        | |
+# | **Time Complexity**  |                        |
+# | **Space Complexity** |                     |
