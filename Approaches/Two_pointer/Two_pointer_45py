@@ -1,0 +1,33 @@
+# 167. Two Sum II - Input Array Is Sorted
+
+class Solution:
+    def twoSum(self, numbers, target: int):
+        left = 0 
+        right = len(numbers) - 1
+
+        while right > left:
+            value = numbers[right] + numbers[left]
+            if value == target:
+                return [left + 1, right + 1]
+            elif value > target:
+                right -= 1      
+            else:
+                left += 1     
+        
+    
+numbers = [2,7,11,15]
+target = 9
+obj = Solution()
+print(obj.twoSum(numbers, target))
+
+
+# | Aspect               | Value                        |
+# | -------------------- | ---------------------------- |
+# | **Problem Type**     | Two Sum                      |
+# | **Array Type**       | Sorted Array                 |
+# | **Algorithm**        | Two Pointer                  |
+# | **Approach**         | Use two pointers from both ends |
+# | **Technique**        | Binary Search Approach       |
+# | **Time Complexity**  | O(n)                         |
+# | **Space Complexity** | O(1)                         |
+
